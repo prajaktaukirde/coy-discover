@@ -40,6 +40,6 @@ export const profiles = rows.map(([name, age, city, bio, interests], index) => {
   const photoNumber = (photoCounts[group]++ % 10) + 1;
   return {
     id: index + 1, name, age, city, bio, interests: interests.split(','),
-    photo: '/images/' + group + photoNumber + '.png',
+    photo: '/images/' + group + photoNumber + '.jpg',
   };
 });

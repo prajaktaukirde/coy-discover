@@ -8,7 +8,7 @@ export default defineConfig({
   plugins: [{
     name: 'copy-profile-images',
     async writeBundle({ dir }) {
-      await cp('images', dir + '/images', { recursive: true });
+      await cp('images', dir + '/images', { recursive: true, filter: source => !source.endsWith('.png') });
     },
   }],
 });

@@ -11,7 +11,9 @@ async function api(url, options) {
 }
 
 function Photo({ profile, ...props }) {
-  return <img {...props} src={profile.photo} alt="" draggable="false" onError={event => {
+  return <img {...props} src={profile.photo} alt="" draggable="false" decoding="async" onLoad={event => {
+    event.currentTarget.dataset.loaded = 'true';
+  }} onError={event => {
     event.currentTarget.hidden = true;
   }} />;
 }
@@ -29,6 +31,7 @@ function App() {
   const start = useRef(null);
   const locked = useRef(false);
   const profile = feed?.[0];
+  const nextPhoto = feed?.[1]?.photo;
 
   async function load() {
     setError('');
@@ -42,6 +45,12 @@ function App() {
   }
 
   useEffect(() => { load(); }, []);
+  useEffect(() => {
+    if (!nextPhoto) return;
+    const image = new Image();
+    image.fetchPriority = 'low';
+    image.src = nextPhoto;
+  }, [nextPhoto]);
   useEffect(() => {
     if (!match) return;
     const dialog = document.querySelector('dialog');
@@ -109,7 +118,7 @@ function App() {
               onPointerDown={event => { if (!locked.current && event.button === 0) { start.current = event.clientX; event.currentTarget.setPointerCapture(event.pointerId); } }}
               onPointerMove={event => { if (start.current !== null) setOffset(event.clientX - start.current); }}
               onPointerUp={endDrag} onPointerCancel={() => { start.current = null; setOffset(0); }}>
-              <div className="portrait"><span>{profile.name[0]}</span><Photo profile={profile} /></div>
+              <div className="portrait"><span>{profile.name[0]}</span><Photo profile={profile} fetchPriority="high" /></div>
               <div className="shade" />
               {Math.abs(offset) > 24 && <strong className={'stamp ' + (offset > 0 ? 'like' : 'pass')}>{offset > 0 ? 'LIKE' : 'PASS'}</strong>}
               <div className="details"><h2>{profile.name}, {profile.age}</h2><div className="city">{profile.city}</div>

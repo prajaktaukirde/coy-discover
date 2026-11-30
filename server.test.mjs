@@ -30,10 +30,10 @@ test('feed and swipe responses disclose only mutual matches, with durable decisi
       const photos = new Set(feed.map(profile => profile.photo));
       assert.equal(photos.size, 20);
       for (const photo of photos) {
-        assert.match(photo, /^\/images\/(women|men)([1-9]|10)\.png$/);
+        assert.match(photo, /^\/images\/(women|men)([1-9]|10)\.jpg$/);
         const response = await request(photo);
         assert.equal(response.status, 200);
-        assert.equal(response.headers.get('content-type'), 'image/png');
+        assert.equal(response.headers.get('content-type'), 'image/jpeg');
         await response.arrayBuffer();
       }
       assert.deepEqual(Object.keys(feed[0]).sort(), ['age','bio','city','id','interests','name','photo']);
