@@ -128,7 +128,21 @@ function App() {
         ) : <div className="empty"><h2>No matches yet</h2><p>When you both like each other, your match will appear here.</p></div>}</section>}
       </>}
     </main>
-    <nav aria-label="Main tabs">{['Home', 'Discover'].map(item => <button key={item} aria-current={tab === item ? 'page' : undefined} onClick={() => setTab(item)}><span aria-hidden="true">{item === 'Home' ? '⌂' : '✦'}</span>{item}</button>)}</nav>
+    <nav className="tab-bar" aria-label="Main tabs">
+      {['Home', 'Discover'].map(item => (
+        <button key={item} type="button" aria-current={tab === item ? 'page' : undefined} onClick={() => setTab(item)}>
+          <span className="tab-icon" aria-hidden="true">
+            <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+              {item === 'Home' ? <path d="m3 10 9-7 9 7M5 9v11h14V9" /> : <>
+                <circle cx="12" cy="12" r="9" />
+                <path d="m16 8-2.4 5.6L8 16l2.4-5.6L16 8Z" />
+              </>}
+            </svg>
+          </span>
+          {item}
+        </button>
+      ))}
+    </nav>
     {match && <dialog onClose={() => setMatch(null)} aria-labelledby="match-title">
       <div className="avatar match-avatar"><span>{match.name[0]}</span><Photo profile={match} /></div>
       <h2 id="match-title">It’s a match!</h2><p>You and {match.name} liked each other.</p>
