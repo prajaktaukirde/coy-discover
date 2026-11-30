@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
-import logo from './logo/logocoy.png';
+import logo from './images/logocoy.png';
 
 async function api(url, options) {
   const result = await fetch(url, options);

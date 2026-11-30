@@ -42,6 +42,7 @@ export function createApp(file = process.env.COY_DB || 'data/swipes.sqlite') {
     res.json(list.all().filter(row => row.decision === 'like' && incoming.has(row.profile_id))
       .map(row => byId.get(row.profile_id)).filter(Boolean));
   });
+  app.use('/images', express.static(resolve('images'), { index: false }));
   app.use(express.static(resolve('dist')));
   app.use((error, _req, res, _next) => {
     const status = [400, 413, 415].includes(error.status) ? error.status : 500;

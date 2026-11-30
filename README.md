@@ -24,4 +24,4 @@ Run the API integration test with `npm test`.
 
 SQLite stores each profile decision once. Same-decision retries preserve the original swipe and do not report a second match creation. Changing a recorded decision returns 409. Incoming likes are mock inputs held on the server. By default the database is created at `data/swipes.sqlite`. Set `COY_DB` to a different file for a fresh demo.
 
-Photos use third-party placeholder URLs and fall back to profile initials when unavailable.
+Profile photos use the 20 local images in `images/`. A few photos are reused across the 30 mock profiles. The card falls back to profile initials if an image cannot load.

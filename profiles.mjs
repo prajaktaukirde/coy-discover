@@ -31,7 +31,15 @@
   ['Yash',26,'Nagpur','I’m on a mission to perfect homemade pizza.','Cooking,Board games,Cycling'],
 ];
 
-export const profiles = rows.map(([name, age, city, bio, interests], index) => ({
-  id: index + 1, name, age, city, bio, interests: interests.split(','),
-  photo: 'https://i.pravatar.cc/640?img=' + (index + 1),
-}));
+const women = new Set(['Mira', 'Naina', 'Anika', 'Isha', 'Tara', 'Leena', 'Asha', 'Diya',
+  'Riya', 'Meera', 'Sana', 'Priya', 'Zoya', 'Kavya', 'Avni']);
+const photoCounts = { women: 0, men: 0 };
+
+export const profiles = rows.map(([name, age, city, bio, interests], index) => {
+  const group = women.has(name) ? 'women' : 'men';
+  const photoNumber = (photoCounts[group]++ % 10) + 1;
+  return {
+    id: index + 1, name, age, city, bio, interests: interests.split(','),
+    photo: '/images/' + group + photoNumber + '.png',
+  };
+});
