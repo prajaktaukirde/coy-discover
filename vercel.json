@@ -1,0 +1,8 @@
+{
+  "framework": "vite",
+  "rewrites": [
+    { "source": "/feed", "destination": "/api/discover?route=feed" },
+    { "source": "/swipe", "destination": "/api/discover?route=swipe" },
+    { "source": "/matches", "destination": "/api/discover?route=matches" }
+  ]
+}

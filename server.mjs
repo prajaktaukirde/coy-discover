@@ -14,6 +14,19 @@ export function createApp(file = process.env.COY_DB || 'data/swipes.sqlite') {
   const list = db.prepare('SELECT profile_id, decision FROM swipes ORDER BY rowid');
   const get = db.prepare('SELECT decision FROM swipes WHERE profile_id = ?');
   const insert = db.prepare('INSERT OR IGNORE INTO swipes VALUES (?, ?)');
+  return {
+    app: createDiscoverApp(() => ({
+      list: () => list.all(),
+      record(profileId, decision) {
+        const { changes } = insert.run(profileId, decision);
+        return { created: changes === 1, decision: get.get(profileId).decision };
+      },
+    })),
+    close: () => db.close(),
+  };
+}
+
+export function createDiscoverApp(storeForRequest) {
   const app = express();
   app.disable('x-powered-by');
   app.use(express.json({ limit: '4kb' }));
@@ -21,8 +34,8 @@ export function createApp(file = process.env.COY_DB || 'data/swipes.sqlite') {
     res.set('Cache-Control', 'no-store');
     next();
   });
-  app.get('/feed', (_req, res) => {
-    const seen = new Set(list.all().map(row => row.profile_id));
+  app.get('/feed', (req, res) => {
+    const seen = new Set(storeForRequest(req, res).list().map(row => row.profile_id));
     res.json(profiles.filter(profile => !seen.has(profile.id)));
   });
   app.post('/swipe', (req, res) => {
@@ -31,15 +44,15 @@ export function createApp(file = process.env.COY_DB || 'data/swipes.sqlite') {
       return res.status(400).json({ error: 'Choose a valid profile and swipe direction.' });
     }
     if (!byId.has(profileId)) return res.status(404).json({ error: 'Profile not found.' });
-    const { changes } = insert.run(profileId, decision);
-    if (get.get(profileId).decision !== decision) {
+    const recorded = storeForRequest(req, res).record(profileId, decision);
+    if (recorded.decision !== decision) {
       return res.status(409).json({ error: 'You already swiped on this profile.' });
     }
     const matched = decision === 'like' && incoming.has(profileId);
-    res.json({ createdMatch: changes === 1 && matched, ...(matched && { match: byId.get(profileId) }) });
+    res.json({ createdMatch: recorded.created && matched, ...(matched && { match: byId.get(profileId) }) });
   });
-  app.get('/matches', (_req, res) => {
-    res.json(list.all().filter(row => row.decision === 'like' && incoming.has(row.profile_id))
+  app.get('/matches', (req, res) => {
+    res.json(storeForRequest(req, res).list().filter(row => row.decision === 'like' && incoming.has(row.profile_id))
       .map(row => byId.get(row.profile_id)).filter(Boolean));
   });
   app.use('/images', express.static(resolve('images'), { index: false }));
@@ -49,5 +62,5 @@ export function createApp(file = process.env.COY_DB || 'data/swipes.sqlite') {
     if (status === 500) console.error(error);
     res.status(status).json({ error: status === 500 ? 'Something went wrong.' : 'Invalid request body.' });
   });
-  return { app, close: () => db.close() };
+  return app;
 }
