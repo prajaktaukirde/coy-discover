@@ -1,6 +1,6 @@
 # Coy Discover
 
-Standalone Part B assignment built with React, Express and SQLite. Home has a blank content area. Discover includes one-card browsing and a mutual matches view.
+Standalone Part B assignment built with React, Express and SQLite. Home introduces the demo and links to Discover, which includes one-card browsing and a mutual matches view.
 
 ## Run locally
 

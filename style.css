@@ -51,3 +51,26 @@ dialog::backdrop{background:#100814c9}
 dialog h2{font:700 38px Georgia,serif}
 dialog form{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
+:root{color:#191525;background:#f5f1fa;color-scheme:light}
+.shell{background:#fff;max-width:550px;border-inline:1px solid #eee9f2}
+header{min-height:64px;border-color:#eee9f2}
+.brand{width:78px;height:auto;position:static;object-fit:contain}
+.demo,.title span,.hint,.matches p{color:#63596e}
+h1,.details h2,dialog h2{font-family:system-ui,sans-serif;letter-spacing:-.045em}
+.switch{background:#f4eff9;border:1px solid #e8dff4}
+.switch button,nav button{color:#51465d}
+.switch button[aria-pressed=true]{background:#e8dcff;color:#231734;font-weight:700}
+.card{outline:2px solid #21182c;outline-offset:-2px;box-shadow:4px 5px 0 #21182c}
+.details{color:white}
+.actions button,.empty button,dialog button,.error button,.welcome button{background:#ff4785;color:#21172b;border:2px solid #21172b;box-shadow:2px 3px 0 #21172b}
+.actions button:first-child,dialog button+button{background:#f1e8ff;color:#21172b}
+nav{background:white;border-color:#e8dff0;position:sticky;bottom:0;z-index:2}
+nav button[aria-current]{background:#ffe1ec;color:#21172b;font-weight:700}
+.empty p,.error,dialog p{color:#51465d}
+.matches article,dialog{background:#f4ecff;color:#21172b}
+dialog{border:2px solid #21172b;box-shadow:4px 5px 0 #21172b}
+.welcome{margin:clamp(30px,9vh,88px) auto;padding:clamp(22px,6vw,42px);border:2px solid #21172b;border-radius:28px;background:#eee5ff;box-shadow:5px 6px 0 #21172b}
+.welcome-art{display:flex;align-items:center;gap:10px;margin-bottom:24px;color:#a92058;font-size:2.5rem;line-height:1}
+.welcome-art span+span{color:#f73379;font-size:1.75rem}
+.welcome p{margin:14px 0 24px;line-height:1.5;max-width:32ch;color:#51465d}
+.welcome button{border-radius:24px;padding:10px 20px;font-weight:700}

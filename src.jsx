@@ -1,6 +1,7 @@
-﻿import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
+import logo from './logo/logocoy.png';
 
 async function api(url, options) {
   const result = await fetch(url, options);
@@ -16,7 +17,7 @@ function Photo({ profile, ...props }) {
 }
 
 function App() {
-  const [tab, setTab] = useState('Discover');
+  const [tab, setTab] = useState('Home');
   const [view, setView] = useState('Browse');
   const [feed, setFeed] = useState(null);
   const [matches, setMatches] = useState(null);
@@ -88,8 +89,14 @@ function App() {
   }
 
   return <div className="shell">
-    <header><span className="brand">coy<span>.</span></span><span className="demo">Discover demo</span></header>
+    <header><img className="brand" src={logo} alt="Coy" /><span className="demo">Discover demo</span></header>
     <main>
+      {tab === 'Home' && <section className="welcome" aria-labelledby="welcome-title">
+        <div className="welcome-art" aria-hidden="true"><span>♡</span><span>♥</span></div>
+        <h1 id="welcome-title">Meet someone new</h1>
+        <p>Swipe through profiles in Discover. If you both like each other, it’s a match.</p>
+        <button onClick={() => { setView('Browse'); setTab('Discover'); }}>Open Discover</button>
+      </section>}
       {tab === 'Discover' && <>
         <div className="title"><h1>Discover</h1><span>{feed?.length ?? '–'} to meet</span></div>
         <div className="switch" aria-label="Discover views">
